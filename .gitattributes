@@ -1,0 +1,20 @@
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.zip binary
+*.exe binary
+
+# Markdown hard breaks and upstream license notices intentionally contain
+# trailing spaces; do not flag those copied texts as source-code whitespace.
+*.md whitespace=-trailing-space
+src-tauri/licenses/*.txt whitespace=-trailing-space,-space-before-tab

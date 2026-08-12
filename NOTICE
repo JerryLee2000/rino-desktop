@@ -1,0 +1,23 @@
+Rino
+Copyright 2026 Jerry Lee
+
+Rino is licensed under the Apache License, Version 2.0.
+
+Rino interoperates with and may distribute an official Grok Build binary.
+Grok Build first-party code is copyright 2023-2026 SpaceXAI and is licensed
+under the Apache License, Version 2.0. Its license and third-party notices are
+retained in:
+
+  src-tauri/licenses/GROK-BUILD-LICENSE.txt
+  src-tauri/licenses/GROK-BUILD-THIRD-PARTY-NOTICES.txt
+
+The bundled Node.js runtime retains its license in:
+
+  src-tauri/licenses/NODEJS-LICENSE.txt
+
+Rino is an independent community project. It is not affiliated with,
+endorsed by, sponsored by, or an official product of xAI or SpaceXAI.
+Grok, Grok Build, xAI, and SpaceXAI are trademarks of their respective owners.
+
+Other dependencies retain their original licenses. See their package metadata
+and distributed license files for the complete terms.

@@ -1,0 +1,24 @@
+[package]
+name = "rino"
+# Tauri dev embeds the current renderer bundle produced by the workspace build script.
+version = "0.1.2"
+description = "rino desktop AI workbench"
+authors = ["Jerry Lee"]
+edition = "2021"
+
+[lib]
+name = "grok_workbench_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+dirs = "6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = ["unstable"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+tokio = { version = "1", features = ["io-util", "process", "sync", "time"] }
+uuid = { version = "1", features = ["v4"] }

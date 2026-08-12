@@ -1,0 +1,62 @@
+{
+  "name": "rino",
+  "version": "0.1.2",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "productName": "Rino",
+  "description": "Rino desktop AI workbench powered by the Grok Build runtime",
+  "homepage": "https://github.com/JerryLee2000/rino-desktop#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JerryLee2000/rino-desktop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JerryLee2000/rino-desktop/issues"
+  },
+  "scripts": {
+    "dev": "node scripts/tauri.mjs dev",
+    "build": "node scripts/build.mjs",
+    "build:desktop": "npm run build && npm run licenses:js && node scripts/prepare-runtime.mjs",
+    "preview": "node scripts/preview.mjs",
+    "start": "node scripts/tauri.mjs dev",
+    "tauri": "node scripts/tauri.mjs",
+    "desktop:dev": "node scripts/tauri.mjs dev",
+    "desktop:build": "node scripts/tauri.mjs build --bundles nsis",
+    "check": "tsc --noEmit",
+    "smoke:grok": "tsx src/main/grok/smoke.ts",
+    "smoke:models": "tsx scripts/model-providers.smoke.ts",
+    "smoke:sessions": "tsx scripts/session-management.smoke.ts",
+    "smoke:projects": "tsx scripts/project-management.smoke.ts",
+    "smoke:resilience": "tsx scripts/acp-resilience.smoke.ts",
+    "smoke:transcripts": "tsx scripts/transcript-persistence.smoke.ts",
+    "smoke:preview": "tsx scripts/file-preview.smoke.ts",
+    "smoke:core-update": "tsx scripts/grok-core-updater.smoke.ts",
+    "licenses:js": "node scripts/generate-js-notices.mjs",
+    "test": "npm run check && npm run smoke:models && npm run smoke:sessions && npm run smoke:projects && npm run smoke:resilience && npm run smoke:transcripts && npm run smoke:preview && npm run smoke:core-update"
+  },
+  "dependencies": {
+    "@icons-pack/react-simple-icons": "^12.0.0",
+    "@monaco-editor/react": "^4.7.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tauri-apps/api": "^2.11.1",
+    "@tauri-apps/plugin-dialog": "^2.7.2",
+    "docx-preview": "^0.4.0",
+    "monaco-editor": "^0.53.0",
+    "pdfjs-dist": "^6.2.108",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.8",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.4",
+    "@types/node": "22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.2.3",
+    "esbuild": "^0.28.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}
