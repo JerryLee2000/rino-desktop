@@ -1,5 +1,5 @@
 import { mkdir, rm, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { join, normalize } from 'node:path'
 import { tmpdir } from 'node:os'
 import * as XLSX from 'xlsx'
 
@@ -12,6 +12,14 @@ const root = join(tmpdir(), `rino-file-preview-${process.pid}`)
 const workspace = join(root, 'workspace')
 const userDataPath = join(root, 'state')
 const handlers = new Map<string, Handler>()
+
+const samePath = (left: string, right: string) => {
+  const normalizedLeft = normalize(left)
+  const normalizedRight = normalize(right)
+  return process.platform === 'win32'
+    ? normalizedLeft.toLocaleLowerCase('en-US') === normalizedRight.toLocaleLowerCase('en-US')
+    : normalizedLeft === normalizedRight
+}
 
 try {
   await mkdir(join(workspace, 'generated', 'image-output'), { recursive: true })
@@ -71,7 +79,7 @@ try {
   }
 
   const meta = await invoke(ipcChannels.filePreviewMeta, { path: 'sample.xlsx' })
-  if (!meta.ok || !meta.modifiedAt || meta.path !== join(workspace, 'sample.xlsx')) {
+  if (!meta.ok || !Number.isFinite(meta.modifiedAt) || meta.modifiedAt <= 0 || !samePath(meta.path, join(workspace, 'sample.xlsx'))) {
     throw new Error(`Preview metadata failed: ${JSON.stringify(meta)}`)
   }
 
