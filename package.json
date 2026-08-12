@@ -42,7 +42,7 @@
     "@tauri-apps/api": "^2.11.1",
     "@tauri-apps/plugin-dialog": "^2.7.2",
     "docx-preview": "^0.4.0",
-    "monaco-editor": "^0.53.0",
+    "monaco-editor": "^0.56.0",
     "pdfjs-dist": "^6.2.108",
     "react": "^19.2.0",
     "react-dom": "^19.2.8",
