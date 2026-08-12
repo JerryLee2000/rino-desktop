@@ -23,6 +23,7 @@ jobs:
         with:
           targets: x86_64-pc-windows-gnu
       - uses: msys2/setup-msys2@v2
+        id: msys2
         with:
           msystem: UCRT64
           install: mingw-w64-ucrt-x86_64-gcc
@@ -36,7 +37,7 @@ jobs:
         shell: pwsh
         run: |
           $env:RINO_GROK_COMMAND = Join-Path $env:USERPROFILE ".grok\bin\grok.exe"
-          $env:GW_MINGW_BIN = "C:\msys64\ucrt64\bin"
+          $env:GW_MINGW_BIN = Join-Path "${{ steps.msys2.outputs.msys2-location }}" "ucrt64\bin"
           npm run desktop:build
       - name: Generate checksums
         shell: pwsh
