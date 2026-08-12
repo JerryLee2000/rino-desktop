@@ -1,4 +1,4 @@
-import { mkdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, realpath, rm, writeFile } from 'node:fs/promises'
 import { join, normalize } from 'node:path'
 import { tmpdir } from 'node:os'
 import * as XLSX from 'xlsx'
@@ -79,7 +79,8 @@ try {
   }
 
   const meta = await invoke(ipcChannels.filePreviewMeta, { path: 'sample.xlsx' })
-  if (!meta.ok || !Number.isFinite(meta.modifiedAt) || meta.modifiedAt <= 0 || !samePath(meta.path, join(workspace, 'sample.xlsx'))) {
+  const expectedSpreadsheetPath = await realpath(join(workspace, 'sample.xlsx'))
+  if (!meta.ok || !Number.isFinite(meta.modifiedAt) || meta.modifiedAt <= 0 || !samePath(meta.path, expectedSpreadsheetPath)) {
     throw new Error(`Preview metadata failed: ${JSON.stringify(meta)}`)
   }
 
